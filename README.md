@@ -4,6 +4,8 @@ A minimal OpenWrt 25.12.6 image and build recipe for the **D-Link DWR-921 rev C3
 
 Tested on: DWR-921 C3 (AU), OpenWrt 25.12.6 r33311, Coles Mobile (Optus MVNO), APN `connectme`.
 
+> **AI disclosure:** the diagnosis, the fix, the build script and this modified firmware image were produced with the help of AI (Anthropic's Claude), then tested on real hardware. Review before flashing.
+
 ## The problem
 
 After flashing stock OpenWrt and setting up `wwan` with `proto qmi` as the [wiki](https://openwrt.org/toh/d-link/dwr-921#g3g_modemalternative_configuration) describes, the interface never comes up. `logread` loops:
