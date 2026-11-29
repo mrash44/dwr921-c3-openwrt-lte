@@ -1,0 +1,23 @@
+#!/bin/sh
+# DWR-921 C3 (BroadMobi BM806U-E1): LTE over QMI, first-boot setup.
+#
+# The BM806U answers QMI very slowly for ~1 min after boot. With a short delay,
+# /lib/netifd/proto/qmi.sh times out on the UIM query, logs
+# "SIM in illegal state - Power-cycling SIM" in a loop and wedges the QMI channel.
+# delay=40 avoids that. pdptype ipv4 matches the OEM firmware.
+uci -q get network.wwan >/dev/null && exit 0
+
+uci set network.wwan=interface
+uci set network.wwan.proto='qmi'
+uci set network.wwan.device='/dev/cdc-wdm0'
+uci set network.wwan.pdptype='ipv4'
+uci set network.wwan.autoconnect='1'
+uci set network.wwan.delay='40'
+uci commit network
+
+z=$(uci show firewall | sed -n "s/^firewall\.\(@zone\[[0-9]*\]\)\.name='wan'$/\1/p" | head -1)
+[ -n "$z" ] && uci add_list firewall.$z.network='wwan' && uci commit firewall
+
+# Expose the module's AT ports (ttyUSB0-3) on every boot; AT commands on /dev/ttyUSB1
+grep -q '2020 2033' /etc/rc.local || sed -i '/^exit 0/i echo "2020 2033" > /sys/bus/usb-serial/drivers/option1/new_id 2>/dev/null' /etc/rc.local
+exit 0
