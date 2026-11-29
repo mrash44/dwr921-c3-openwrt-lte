@@ -90,5 +90,6 @@ The script downloads the official image builder, checks its sha256, and writes t
 
 - OpenWrt wiki: [D-Link DWR-921](https://openwrt.org/toh/d-link/dwr-921)
 - Forum: [Flashed OpenWrt onto DWR-921 (C3) - no internet connectivity?](https://forum.openwrt.org/t/flashed-openwrt-onto-dwr-9121-c3-no-internet-connectivity/76343)
+- Upstream bug report: [openwrt/openwrt#27012](https://github.com/openwrt/openwrt/issues/27012) (`qmi.sh` treats a UIM timeout as an illegal SIM state)
 
 Not affiliated with D-Link or OpenWrt. Use at your own risk.
